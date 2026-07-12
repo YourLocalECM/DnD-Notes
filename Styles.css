@@ -1,0 +1,17 @@
+.center-X {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.center-Y {
+    position: absolute;
+    right: 50%;
+    transform: translate(-50%, -50%)
+}
+.center-text {
+    text-align: center;
+}
+.container1 {
+    width: 50%;
+    background-color: gray;
+}
