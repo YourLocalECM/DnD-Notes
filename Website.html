@@ -7,15 +7,72 @@
     <link rel="stylesheet" href="/Styles.css" />
 </head>
 <body>
-    <div class="center-X container1">
-        <h2>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </h2>
+    <div class="row center-text" id="buttonElement">
+        <button onclick="addRow()" class="button">+</button>
     </div>
 </body>
 <script>
-    function saveData() {
+    var rowNum = 0
+    function addRow() {
 
+        rowNum += 1
+
+        const div = document.createElement("div")   
+        div.id = "row" + rowNum.toString()
+        div.classList.add("row")
+        div.appendChild(newTextBox())
+        document.getElementsByTagName("body")[0].insertBefore(div, document.getElementById("buttonElement"))
+        
+    }
+    function newTextBox() {
+
+        const p = document.createElement("p")
+        p.classList.add("center-text")
+        p.contentEditable = true
+        p.innerHTML = "New row"
+
+        const deleteButton = document.createElement("button")
+        deleteButton.classList.add("button")
+        deleteButton.classList.add("deleteButton")
+        deleteButton.contentEditable = false
+        deleteButton.addEventListener("click", function() { // On click self, if it is last then remove whole row
+
+            const row = div.parentElement
+            
+            if (row.childElementCount > 1) {
+
+                div.remove()
+            } else {
+                row.remove()
+                reorganizeRowsIds()
+            }
+        })
+        deleteButton.innerHTML = "X"
+
+        const div = document.createElement("div")
+        div.classList.add("textBox")
+        div.appendChild(p)
+        div.appendChild(deleteButton)
+
+        return div
+    }
+    function reorganizeRowsIds() {
+        
+        var moveNumberBackAmount = 0
+        
+        for (let i = 1; i <= rowNum; i++) {
+
+            const element = document.getElementById("row" + i.toString())
+            
+            if (element) {
+                
+                element.id = "row" + (element.id.substring(3, 4) - moveNumberBackAmount).toString()
+            } else {
+                moveNumberBackAmount += 1
+            }
+        }
+        
+        rowNum -= moveNumberBackAmount
     }
 </script>
 </html>
