@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="row center-text" id="buttonElement">
-        <button onclick="addRow()" class="button">+</button>
+        <button onclick="addRow()" class="button center-text">+</button>
     </div>
 </body>
 <script>
@@ -20,11 +20,11 @@
         const div = document.createElement("div")   
         div.id = "row" + rowNum.toString()
         div.classList.add("row")
-        div.appendChild(newTextBox())
+        div.appendChild(newTextBox(div))
         document.getElementsByTagName("body")[0].insertBefore(div, document.getElementById("buttonElement"))
         
     }
-    function newTextBox() {
+    function newTextBox(parent) {
 
         const p = document.createElement("p")
         p.classList.add("center-text")
@@ -37,13 +37,17 @@
         deleteButton.contentEditable = false
         deleteButton.addEventListener("click", function() { // On click self, if it is last then remove whole row
 
-            const row = div.parentElement
-            
-            if (row.childElementCount > 1) {
+            if (parent.childElementCount > 1) {
+
+                if (div.id == "RightMostDiv" + parent.id.substring(3, 4)) { // Move addTextButton to the next right most div
+
+                    parent.children[parent.childElementCount - 2].appendChild(document.getElementById("addMoreTextBoxes" + parent.id.substring(3, 4)))
+                    parent.children[parent.childElementCount - 2].id = "RightMostDiv" + parent.id.substring(3, 4)
+                }
 
                 div.remove()
             } else {
-                row.remove()
+                parent.remove()
                 reorganizeRowsIds()
             }
         })
@@ -54,6 +58,21 @@
         div.appendChild(p)
         div.appendChild(deleteButton)
 
+        if (parent.childElementCount < 1) {
+
+            const button = document.createElement("button") // Adds a new text in the same row
+            button.id = "addMoreTextBoxes" + parent.id.substring(3, 4)
+            button.classList.add("button")
+            button.classList.add("addTextButton")
+            button.contentEditable = false
+            button.addEventListener("click", function() {
+
+                parent.insertBefore(newTextBox(parent), document.getElementById("RightMostDiv" + parent.id.substring(3, 4)))
+            })
+            div.appendChild(button)
+            div.id = "RightMostDiv" + parent.id.substring(3, 4)
+        }
+
         return div
     }
     function reorganizeRowsIds() {
@@ -63,10 +82,13 @@
         for (let i = 1; i <= rowNum; i++) {
 
             const element = document.getElementById("row" + i.toString())
-            
+            console.log(i)
             if (element) {
                 
-                element.id = "row" + (element.id.substring(3, 4) - moveNumberBackAmount).toString()
+                const rowNumber = element.id.substring(3, 4)
+                element.id = "row" + (rowNumber - moveNumberBackAmount).toString()
+                document.getElementById("RightMostDiv" + i.toString()).id = "RightMostDiv" + (rowNumber - moveNumberBackAmount).toString()
+                document.getElementById("addMoreTextBoxes" + i.toString()).id = "addMoreTextBoxes" + (rowNumber - moveNumberBackAmount).toString()
             } else {
                 moveNumberBackAmount += 1
             }

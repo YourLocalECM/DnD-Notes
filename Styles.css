@@ -8,6 +8,11 @@ p {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
 }
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
 .textBox {
     position: relative;
     margin: auto;
@@ -16,7 +21,7 @@ p {
     margin-top: 50px;
     margin-bottom: 50px;
     padding: 10px;
-    width: 300px;
+    width: 200px;
 }
 .button {
   background-color: #ffffff;
@@ -46,6 +51,23 @@ p {
     position: absolute;
     top: -15px;
     right: -15px;
+}
+.addTextButton {
+    background-color: #ffffff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 24px;
+    margin: 4px 2px;
+    cursor: pointer;
+    
+    position: absolute;
+    top: 5px;
+    right: -50px;
 }
 .characterList {
     height: 20px;
