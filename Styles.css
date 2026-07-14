@@ -21,7 +21,7 @@ p {
     margin-top: 50px;
     margin-bottom: 50px;
     padding: 10px;
-    width: 200px;
+    width: 250px;
 }
 .button {
   background-color: #ffffff;
@@ -72,5 +72,28 @@ p {
 .characterList {
     height: 20px;
     border-radius: 10px;
-    border
+    display: flex;
+    flex-direction: row;
+}
+.editCharacterList {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 15px;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    outline: black solid 3px;
+    border-radius: 10px;
+}
+.characterCircle {
+    width: 10px;
+    height: 10px;
+    outline: black solid 2px;
+    outline-offset: 2px;
+    border-radius: 100%;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    cursor: pointer;
 }
