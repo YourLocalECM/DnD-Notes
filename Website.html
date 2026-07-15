@@ -10,29 +10,38 @@
     <div class="row center-text" id="buttonElement">
         <button onclick="addRow()" class="button center-text" style="margin: auto;">+</button>
     </div>
+    <button class="fixed">Save data</button>
+    <button class="fixed" style="left: 100px;">Load data</button>
 </body>
 <script>
     var rowNum = 0
-    var selectedContainer = null
+    let rowToModify = null
     const rowInformation = []
 
     function addRow() {
 
         rowNum += 1
 
-        const div = document.createElement("div")   
+        const div = document.createElement("div")
         div.id = "row" + rowNum.toString()
         div.classList.add("row")
+        rowInformation.push([])
         div.appendChild(newTextBox(div))
         document.body.insertBefore(div, document.getElementById("buttonElement"))
         
     }
     function newTextBox(parent) {
 
+        const currentRowNumber = parent.id.substring(3)
+
         // -------------- Editable text -------------- //
         const text = document.createElement("p")
         text.classList.add("center-text")
         text.contentEditable = true
+        text.addEventListener("input", function() { // Update the text in the dictionary when user edits text
+
+            rowInformation[currentRowNumber - 1][getIndexFromArray(currentRowNumber - 1, container)].Text = text.innerHTML
+        })
         text.innerHTML = "New row"
 
         // -------------- Delete button -------------- //
@@ -41,20 +50,31 @@
         deleteButton.classList.add("deleteButton")
         deleteButton.contentEditable = false
         deleteButton.addEventListener("click", function() { // On click self, if it is last then remove whole row
+            
+            var characterEdit = document.getElementById("characterList") // Deleting characterEdit
+            if (characterEdit) {characterEdit.remove()}
 
-            if (parent.childElementCount > 1) {
+            if (parent.childElementCount > 1) { // Remove self
+                // Finding self in array
+                let index = getIndexFromArray(currentRowNumber - 1, container)
+                
+                if (index == null) {return}
+                
+                if (index == rowInformation[currentRowNumber - 1].length - 1) {
 
-                if (container.id == "RightMostDiv" + parent.id.substring(3)) { // Move addTextButton to the next right most div
-
-                    parent.children[parent.childElementCount - 2].appendChild(document.getElementById("addMoreTextBoxes" + parent.id.substring(3)))
-                    parent.children[parent.childElementCount - 2].id = "RightMostDiv" + parent.id.substring(3)
+                    // Move button to the next right most container
+                    rowInformation[currentRowNumber - 1][rowInformation[currentRowNumber - 1].length - 2].Div.appendChild(document.getElementById("addMoreTextBoxes" + currentRowNumber))
                 }
-
+                // Remove self
+                rowInformation[currentRowNumber - 1].splice(index, 1)
                 container.remove()
-            } else {
+
+            } else { // Remove whole row
+                rowInformation.splice(currentRowNumber - 1, 1)
                 parent.remove()
-                reorganizeRowsIds()
+                //reorganizeRows()
             }
+            console.log(rowInformation)
         })
         deleteButton.innerHTML = "X"
 
@@ -70,51 +90,50 @@
             characterList.style.backgroundColor = "White"
             document.body.style.cursor = "default"
         })
-        // Clicking
+        // Clicking character list
         characterList.addEventListener("click", function() {
 
-            // Getting or creating the div
             var newDiv = document.getElementById("characterList")
-            if (newDiv == null) {
 
-                newDiv = document.createElement("div")
-                newDiv.id = "characterList"
-                newDiv.classList.add("editCharacterList")
-                
-                //Charcter circles
-                const dant = createCharacterCircle("dant") // Dant
-                //dant.style.backgroundColor = "DarkGreen"
-                dant.addEventListener("click", function() {modifyCharacterList("dant", characterList)})
-                newDiv.appendChild(dant)
-                const thor = createCharacterCircle("thor") // Thor
-                thor.addEventListener("click", function() {modifyCharacterList("thor", characterList)})
-                newDiv.appendChild(thor)
-                const lucy = createCharacterCircle("lucy") // Lucy
-                lucy.addEventListener("click", function() {modifyCharacterList("lucy", characterList)})
-                newDiv.appendChild(lucy)
-                const sirius = createCharacterCircle("sirius") // Sirius
-                sirius.addEventListener("click", function() {modifyCharacterList("sirius", characterList)})
-                newDiv.appendChild(sirius)
-                const araphine = createCharacterCircle("araphine") // Araphine
-                araphine.addEventListener("click", function() {modifyCharacterList("araphine", characterList)})
-                newDiv.appendChild(araphine)
-                const debra = createCharacterCircle("debra") // Debra
-                debra.addEventListener("click", function() {modifyCharacterList("debra", characterList)})
-                newDiv.appendChild(debra)
-                const kulton = createCharacterCircle("kulton") // Kulton
-                kulton.addEventListener("click", function() {modifyCharacterList("kulton", characterList)})
-                newDiv.appendChild(kulton)
-                
-                document.body.appendChild(newDiv)
-            }
+            if (newDiv) {newDiv.remove()} // Removing old div
+
+            newDiv = document.createElement("div")
+            newDiv.id = "characterList"
+            newDiv.classList.add("editCharacterList")
+            
+            //Charcter circles
+            const dant = createCharacterCircle("dant") // Dant
+            //dant.style.backgroundColor = "DarkGreen"
+            dant.addEventListener("click", function() {modifyCharacterList("dant", characterList)})
+            newDiv.appendChild(dant)
+            const thor = createCharacterCircle("thor") // Thor
+            thor.addEventListener("click", function() {modifyCharacterList("thor", characterList)})
+            newDiv.appendChild(thor)
+            const lucy = createCharacterCircle("lucy") // Lucy
+            lucy.addEventListener("click", function() {modifyCharacterList("lucy", characterList)})
+            newDiv.appendChild(lucy)
+            const sirius = createCharacterCircle("sirius") // Sirius
+            sirius.addEventListener("click", function() {modifyCharacterList("sirius", characterList)})
+            newDiv.appendChild(sirius)
+            const araphine = createCharacterCircle("araphine") // Araphine
+            araphine.addEventListener("click", function() {modifyCharacterList("araphine", characterList)})
+            newDiv.appendChild(araphine)
+            const debra = createCharacterCircle("debra") // Debra
+            debra.addEventListener("click", function() {modifyCharacterList("debra", characterList)})
+            newDiv.appendChild(debra)
+            const kulton = createCharacterCircle("kulton") // Kulton
+            kulton.addEventListener("click", function() {modifyCharacterList("kulton", characterList)})
+            newDiv.appendChild(kulton)
+            
+            document.body.appendChild(newDiv)
 
             // Positioning
             var rect = container.getBoundingClientRect();
             newDiv.style.left = (rect.left + -50) + 'px';
             newDiv.style.top = rect.top + 'px';
 
-            // 
-            selectedContainer = container
+            rowToModify = rowInformation[currentRowNumber - 1][getIndexFromArray(currentRowNumber - 1, container)]
+            console.log(rowToModify)
         })
 
         // -------------- Container -------------- //
@@ -125,29 +144,32 @@
         container.appendChild(text)
         container.appendChild(deleteButton)
 
-        // -------------- Add to row button -------------- //
+        // -------------- "Add to row" button -------------- //
         if (parent.childElementCount < 1) {
 
             const button = document.createElement("button") // Adds a new text in the same row
-            button.id = "addMoreTextBoxes" + parent.id.substring(3)
+            button.id = "addMoreTextBoxes" + currentRowNumber
             button.classList.add("button")
             button.classList.add("addTextButton")
             button.contentEditable = false
             button.addEventListener("click", function() {
 
-                parent.insertBefore(newTextBox(parent), document.getElementById("RightMostDiv" + parent.id.substring(3)))
+                var characterEdit = document.getElementById("characterList") // Deleting characterEdit
+                if (characterEdit) {characterEdit.remove()}
+
+                parent.appendChild(newTextBox(parent))
+
+                // Move "add" button to new textbox
+                rowInformation[currentRowNumber - 1][rowInformation[currentRowNumber - 1].length - 1].Div.appendChild(button)
             })
             container.appendChild(button)
-            container.id = "RightMostDiv" + parent.id.substring(3)
         }
 
-        // -------------- New dictionary in array -------------- //
-        rowInformation.push({Text: "", dant: false, thor: false, lucy: false, sirius: false, araphine: false, debra: false, kulton: false})
+        rowInformation[currentRowNumber - 1].push({Div: container, Text: "", dant: false, thor: false, lucy: false, sirius: false, araphine: false, debra: false, kulton: false})
         console.log(rowInformation)
-
         return container
     }
-    function reorganizeRowsIds() {
+    function reorganizeRows() {
         
         var moveNumberBackAmount = 0
         
@@ -169,53 +191,72 @@
         rowNum -= moveNumberBackAmount
     }
     function modifyCharacterList(characterName, characterList) {
-        
-        if (selectedContainer == null) { return }
-        
+
         // Update dictionary
-        const currentIndex = selectedContainer.id.substring(12)
-        if (rowInformation[currentIndex - 1][characterName] == true) {
-            rowInformation[currentIndex - 1][characterName] = false
+        if (rowToModify[characterName] == true) {
+            rowToModify[characterName] = false
         } else {
-            rowInformation[currentIndex - 1][characterName] = true
+            rowToModify[characterName] = true
         }
-        console.log(rowInformation[currentIndex - 1])
+        console.log(rowToModify)
         // Update characterList
         characterList.replaceChildren()
-        if (rowInformation[currentIndex - 1].dant == true) {
+        if (rowToModify.dant == true) {
 
-            characterList.appendChild(createCharacterCircle("dant", true))
-
-        }
-        if (rowInformation[currentIndex - 1].thor == true) {
-
-            characterList.appendChild(createCharacterCircle("thor", true))
+            //characterList.appendChild(createCharacterCircle("dant", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Dant-Nin.png"
+            characterList.appendChild(characterImage)
 
         }
-        if (rowInformation[currentIndex - 1].lucy == true) {
+        if (rowToModify.thor == true) {
 
-            characterList.appendChild(createCharacterCircle("lucy", true))
-
-        }
-        if (rowInformation[currentIndex - 1].sirius == true) {
-
-            characterList.appendChild(createCharacterCircle("sirius", true))
+            //characterList.appendChild(createCharacterCircle("thor", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Thor.png"
+            characterList.appendChild(characterImage)
 
         }
-        if (rowInformation[currentIndex - 1].araphine == true) {
+        if (rowToModify.lucy == true) {
 
-            characterList.appendChild(createCharacterCircle("araphine", true))
-
-        }
-        if (rowInformation[currentIndex - 1].debra == true) {
-
-            characterList.appendChild(createCharacterCircle("debra", true))
+            //characterList.appendChild(createCharacterCircle("lucy", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Lucila.png"
+            characterList.appendChild(characterImage)
 
         }
-        if (rowInformation[currentIndex - 1].kulton == true) {
+        if (rowToModify.sirius == true) {
 
-            characterList.appendChild(createCharacterCircle("kulton", true))
+            //characterList.appendChild(createCharacterCircle("sirius", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Sirius.png"
+            characterList.appendChild(characterImage)
+
         }
+        if (rowToModify.araphine == true) {
+
+            //characterList.appendChild(createCharacterCircle("araphine", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Araphine.png"
+            characterList.appendChild(characterImage)
+
+        }
+        if (rowToModify.debra == true) {
+
+            //characterList.appendChild(createCharacterCircle("debra", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Debra.png"
+            characterList.appendChild(characterImage)
+
+        }
+        if (rowToModify.kulton == true) {
+
+            //characterList.appendChild(createCharacterCircle("kulton", true))
+            const characterImage = document.createElement("img")
+            characterImage.src = "Kulton.png"
+            characterList.appendChild(characterImage)
+        }   
+
     }
     function createCharacterCircle(characterName, filledCircle) {
 
@@ -266,6 +307,22 @@
         }
 
         return divToReturn
+    }
+    function getIndexFromArray(currentRowNumber, containerToFind) {
+
+        let index = null
+        for (const CollumIndex in rowInformation[currentRowNumber]) {
+
+            if (rowInformation[currentRowNumber][CollumIndex].Div == containerToFind) {
+
+                index = CollumIndex
+            }
+        }
+        return index
+    }
+    function saveData() {
+
+        
     }
 </script>
 </html>

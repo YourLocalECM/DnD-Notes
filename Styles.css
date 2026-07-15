@@ -70,7 +70,7 @@ p {
     right: -50px;
 }
 .characterList {
-    height: 20px;
+    height: 40px;
     border-radius: 10px;
     display: flex;
     flex-direction: row;
@@ -96,4 +96,15 @@ p {
     margin-top: 5px;
     margin-bottom: 12px;
     cursor: pointer;
+}
+img {
+    width: 30px;
+    height: 30px;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 12px;
+}
+.fixed {
+    position: fixed;
+    top: 10px;
 }
