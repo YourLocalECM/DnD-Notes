@@ -132,7 +132,7 @@
 <script>
     var rowNum = 0
     let rowToModify = null
-    const rowInformation = []
+    let rowInformation = []
 
     const loadDataButton = document.getElementById('loadData');
     const input = document.getElementById('dataInput');
@@ -290,7 +290,7 @@
         }
 
         rowInformation[currentRowNumber - 1].push({Div: container, Text: "", dant: false, thor: false, lucy: false, sirius: false, araphine: false, debra: false, kulton: false})
-        console.log(rowInformation)
+        console.log(rowInformation[currentRowNumber - 1])
         return container
     }
     function reorganizeRows() {
@@ -470,6 +470,11 @@
 
         const main = document.getElementById("main")
         main.replaceChildren() // Clearing everything
+        rowNum = 0
+        rowToModify = null
+        rowInformation = []
+
+        const newRowInformation = []
 
         const reader = new FileReader();
         reader.readAsText(GivenFile, 'UTF-8');
@@ -478,6 +483,7 @@
             //console.log(JSON.parse(target.result))
             // resultPanel.textContent = target.result;
             const data = JSON.parse(target.result)
+            console.log("Data: ")
             console.log(data)
 
             for (const rowInfoIndex in data) {
@@ -498,6 +504,7 @@
                     
                     // Adding the character heads
                     const characterList = textBox.querySelector("div")
+                    console.log(rowInformation)
                     rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
 
                     for (const characterName of Object.keys(data[rowInfoIndex][CollumInfoIndex])) {
