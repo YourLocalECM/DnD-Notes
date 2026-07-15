@@ -7,18 +7,25 @@
     <link rel="stylesheet" href="/Styles.css" />
 </head>
 <body>
+    <div id="main">
+
+    </div>
     <div class="row center-text" id="buttonElement">
         <button onclick="addRow()" class="button center-text" style="margin: auto;">+</button>
     </div>
-    <button class="fixed">Save data</button>
-    <button class="fixed" style="left: 100px;">Load data</button>
+    <button onclick="saveData()" class="fixed">Save data</button>
+    <button class="fixed" id="loadData" style="left: 100px;">Load data</button>
+    <input id="dataInput" type="file" id="fileInput" accept=".json" style="display: none;" />
 </body>
 <script>
     var rowNum = 0
     let rowToModify = null
     const rowInformation = []
 
-    function addRow() {
+    const loadDataButton = document.getElementById('loadData');
+    const input = document.getElementById('dataInput');
+
+    function addRow(empty) {
 
         rowNum += 1
 
@@ -26,8 +33,10 @@
         div.id = "row" + rowNum.toString()
         div.classList.add("row")
         rowInformation.push([])
-        div.appendChild(newTextBox(div))
-        document.body.insertBefore(div, document.getElementById("buttonElement"))
+        if (!empty) {div.appendChild(newTextBox(div))}
+        document.getElementById("main").appendChild(div)
+
+        return div
         
     }
     function newTextBox(parent) {
@@ -51,6 +60,8 @@
         deleteButton.contentEditable = false
         deleteButton.addEventListener("click", function() { // On click self, if it is last then remove whole row
             
+            //currentRowNumber = parent.id.substring(3)
+
             var characterEdit = document.getElementById("characterList") // Deleting characterEdit
             if (characterEdit) {characterEdit.remove()}
 
@@ -72,7 +83,7 @@
             } else { // Remove whole row
                 rowInformation.splice(currentRowNumber - 1, 1)
                 parent.remove()
-                //reorganizeRows()
+                reorganizeRows()
             }
             console.log(rowInformation)
         })
@@ -132,6 +143,7 @@
             newDiv.style.left = (rect.left + -50) + 'px';
             newDiv.style.top = rect.top + 'px';
 
+            //currentRowNumber = parent.id.substring(3)
             rowToModify = rowInformation[currentRowNumber - 1][getIndexFromArray(currentRowNumber - 1, container)]
             console.log(rowToModify)
         })
@@ -181,7 +193,6 @@
                 
                 const rowNumber = element.id.substring(3, 4)
                 element.id = "row" + (rowNumber - moveNumberBackAmount).toString()
-                document.getElementById("RightMostDiv" + i.toString()).id = "RightMostDiv" + (rowNumber - moveNumberBackAmount).toString()
                 document.getElementById("addMoreTextBoxes" + i.toString()).id = "addMoreTextBoxes" + (rowNumber - moveNumberBackAmount).toString()
             } else {
                 moveNumberBackAmount += 1
@@ -322,7 +333,89 @@
     }
     function saveData() {
 
-        
+        const jsonString = JSON.stringify(rowInformation)
+
+        const blob = new Blob([jsonString], { type: "application/json" });
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = "data.json"; // Name of the downloaded file
+
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+
+        URL.revokeObjectURL(downloadLink.href); // Freeing memory
     }
+    function loadData(GivenFile) {
+
+        // Checking if file is json
+        if (GivenFile && !GivenFile.name.endsWith('.json')) {
+
+            alert("Error: Please select a .json file")
+            return
+        }
+
+        const main = document.getElementById("main")
+        main.replaceChildren() // Clearing everything
+
+        const reader = new FileReader();
+        reader.readAsText(GivenFile, 'UTF-8');
+        reader.onload = function({ target }) {
+            //console.log(target.result)
+            //console.log(JSON.parse(target.result))
+            // resultPanel.textContent = target.result;
+            const data = JSON.parse(target.result)
+            console.log(data)
+
+            for (const rowInfoIndex in data) {
+                
+                const row = addRow(true)
+
+                for (const CollumInfoIndex in data[rowInfoIndex]) {
+                    
+                    // Creating new text box
+                    const textBox = newTextBox(row)
+                    row.appendChild(textBox)
+
+                    // Move "add" button to new textbox
+                    textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
+                    
+                    // Adding the character heads
+                    const characterList = textBox.querySelector("div")
+                    rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
+
+                    for (const characterName of Object.keys(data[rowInfoIndex][CollumInfoIndex])) {
+
+                        if (data[rowInfoIndex][CollumInfoIndex][characterName] == true) {
+
+                            modifyCharacterList(characterName, characterList)
+                        }
+                    }
+
+                }
+            }
+            console.log(rowInformation)
+        }
+        reader.onerror = function() {
+            alert("error reading file");
+        }
+
+        //console.log("Gotten file: " + GivenFile.name)
+        //console.log(GivenFile.textContent)
+        
+        //console.log(JSON.parse(GivenFile.textContent))
+    }
+    
+    loadDataButton.addEventListener('click', () => {
+        input.click();
+    });
+
+    
+    input.addEventListener('change', () => {
+        if (input.files.length > 0) {
+            loadData(input.files[0])
+        }
+    })
 </script>
 </html>
