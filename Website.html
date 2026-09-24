@@ -290,7 +290,8 @@
         }
 
         rowInformation[currentRowNumber - 1].push({Div: container, Text: "", dant: false, thor: false, lucy: false, sirius: false, araphine: false, debra: false, kulton: false})
-        console.log(rowInformation[currentRowNumber - 1])
+        //console.log(rowInformation[currentRowNumber - 1])
+        console.log(rowInformation)
         return container
     }
     function reorganizeRows() {
@@ -498,6 +499,7 @@
 
                     // Add text
                     textBox.querySelector("p").innerHTML = data[rowInfoIndex][CollumInfoIndex].Text
+                    
 
                     // Move "add" button to new textbox
                     textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
@@ -515,9 +517,11 @@
                         }
                     }
 
+                    // Adding the text to the dictionary
+                    rowInformation[rowInfoIndex][CollumInfoIndex].Text = data[rowInfoIndex][CollumInfoIndex].Text
+
                 }
             }
-            rowInformation = data
             console.log(rowInformation)
         }
         reader.onerror = function() {
