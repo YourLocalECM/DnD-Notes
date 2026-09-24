@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="/Styles.css" />
 </head>
 <style>
     .center-X {
@@ -159,6 +158,7 @@
         const text = document.createElement("p")
         text.classList.add("center-text")
         text.contentEditable = true
+        text.spellcheck = false
         text.addEventListener("input", function() { // Update the text in the dictionary when user edits text
 
             rowInformation[currentRowNumber - 1][getIndexFromArray(currentRowNumber - 1, container)].Text = text.innerHTML
@@ -481,7 +481,7 @@
         reader.onload = function({ target }) {
             //console.log(target.result)
             //console.log(JSON.parse(target.result))
-            // resultPanel.textContent = target.result;
+            //resultPanel.textContent = target.result;
             const data = JSON.parse(target.result)
             console.log("Data: ")
             console.log(data)
@@ -517,6 +517,7 @@
 
                 }
             }
+            rowInformation = data
             console.log(rowInformation)
         }
         reader.onerror = function() {
