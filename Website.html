@@ -126,15 +126,27 @@
     </div>
     <button onclick="saveData()" class="fixed">Save data</button>
     <button class="fixed" id="loadData" style="left: 100px;">Load data</button>
+    <!--button onclick="printData()" class="fixed" id="printInfo" style="left: 200px">print</button-->
     <input id="dataInput" type="file" id="fileInput" accept=".json" style="display: none;" />
 </body>
 <script>
     var rowNum = 0
     let rowToModify = null
     let rowInformation = []
+    let didSaveData = false
 
     const loadDataButton = document.getElementById('loadData');
     const input = document.getElementById('dataInput');
+
+    window.addEventListener('beforeunload', function (event) { // Makes it so the website asks you if you are sure if you want to leave
+        
+        if (didSaveData == true) {
+            return;
+        }
+        
+        event.preventDefault();
+        event.returnValue = ''; 
+    });
 
     function addRow(empty) {
 
@@ -459,6 +471,8 @@
         document.body.removeChild(downloadLink);
 
         URL.revokeObjectURL(downloadLink.href); // Freeing memory
+
+        didSaveData = true;
     }
     function loadData(GivenFile) {
 
@@ -533,7 +547,10 @@
         
         //console.log(JSON.parse(GivenFile.textContent))
     }
-    
+    function printData() {
+        console.log(didSaveData);
+    }
+
     loadDataButton.addEventListener('click', () => {
         input.click();
     });
