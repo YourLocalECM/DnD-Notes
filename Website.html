@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>D&D notes</title>
 </head>
 <style>
     .center-X {
@@ -457,14 +457,20 @@
         return index
     }
     function saveData() {
-
+        
         const jsonString = JSON.stringify(rowInformation)
+
+        let fileName = prompt("Enter file name:");
+        if (fileName == null || fileName == "")
+        {
+            fileName = "data";
+        }
 
         const blob = new Blob([jsonString], { type: "application/json" });
 
         const downloadLink = document.createElement("a");
         downloadLink.href = URL.createObjectURL(blob);
-        downloadLink.download = "data.json"; // Name of the downloaded file
+        downloadLink.download = fileName + ".json"; // Name of the downloaded file
 
         document.body.appendChild(downloadLink);
         downloadLink.click();
