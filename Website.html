@@ -23,7 +23,7 @@
     }
     .textBox {
         position: relative;
-        margin: auto;
+        margin: 10px;
         outline: black solid 3px;
         border-radius: 10px;
         margin-top: 50px;
@@ -118,7 +118,7 @@
         background-color: #ffffff;
     }
     .primaryContainer {
-        width: 95%;
+        width: 90%;
         margin: auto;
     }
 </style>
@@ -245,6 +245,9 @@
             //characterList.style.backgroundColor = "White"
             document.body.style.cursor = "default"
         })
+        const centeredDiv = document.createElement("div");
+        centeredDiv.style.margin = "auto";
+        characterList.appendChild(centeredDiv);
         // Clicking character list
         characterList.addEventListener("click", function() {
 
@@ -259,25 +262,25 @@
             //Charcter circles
             const dant = createCharacterCircle("dant") // Dant
             //dant.style.backgroundColor = "DarkGreen"
-            dant.addEventListener("click", function() {modifyCharacterList("dant", characterList)})
+            dant.addEventListener("click", function() {modifyCharacterList("dant", centeredDiv)})
             newDiv.appendChild(dant)
             const thor = createCharacterCircle("thor") // Thor
-            thor.addEventListener("click", function() {modifyCharacterList("thor", characterList)})
+            thor.addEventListener("click", function() {modifyCharacterList("thor", centeredDiv)})
             newDiv.appendChild(thor)
             const lucy = createCharacterCircle("lucy") // Lucy
-            lucy.addEventListener("click", function() {modifyCharacterList("lucy", characterList)})
+            lucy.addEventListener("click", function() {modifyCharacterList("lucy", centeredDiv)})
             newDiv.appendChild(lucy)
             const sirius = createCharacterCircle("sirius") // Sirius
-            sirius.addEventListener("click", function() {modifyCharacterList("sirius", characterList)})
+            sirius.addEventListener("click", function() {modifyCharacterList("sirius", centeredDiv)})
             newDiv.appendChild(sirius)
             const araphine = createCharacterCircle("araphine") // Araphine
-            araphine.addEventListener("click", function() {modifyCharacterList("araphine", characterList)})
+            araphine.addEventListener("click", function() {modifyCharacterList("araphine", centeredDiv)})
             newDiv.appendChild(araphine)
             const debra = createCharacterCircle("debra") // Debra
-            debra.addEventListener("click", function() {modifyCharacterList("debra", characterList)})
+            debra.addEventListener("click", function() {modifyCharacterList("debra", centeredDiv)})
             newDiv.appendChild(debra)
             const kulton = createCharacterCircle("kulton") // Kulton
-            kulton.addEventListener("click", function() {modifyCharacterList("kulton", characterList)})
+            kulton.addEventListener("click", function() {modifyCharacterList("kulton", centeredDiv)})
             newDiv.appendChild(kulton)
             
             document.body.appendChild(newDiv)
@@ -547,7 +550,7 @@
                     textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
                     
                     // Adding the character heads
-                    const characterList = textBox.querySelector("div")
+                    const centeredDiv = textBox.querySelector("div").querySelector("div");
                     console.log(rowInformation)
                     rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
 
@@ -555,7 +558,7 @@
 
                         if (data[rowInfoIndex][CollumInfoIndex][characterName] == true) {
 
-                            modifyCharacterList(characterName, characterList)
+                            modifyCharacterList(characterName, centeredDiv)
                         }
                     }
 
