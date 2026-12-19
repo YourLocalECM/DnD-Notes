@@ -238,7 +238,7 @@
         characterList.style.backgroundColor = colorInput.value;
         characterList.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15))";
         // Mouse hovering
-        characterList.addEventListener("mouseenter", function(){
+        /*characterList.addEventListener("mouseenter", function(){
 
             characterList.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3))";
             //characterList.style.backgroundColor = "#dedede"
@@ -249,12 +249,14 @@
             characterList.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15))";
             //characterList.style.backgroundColor = "White"
             document.body.style.cursor = "default"
-        })
+        })*/
         const centeredDiv = document.createElement("div");
         centeredDiv.style.margin = "auto";
         characterList.appendChild(centeredDiv);
         // Clicking character list
-        characterList.addEventListener("click", function() {
+        characterList.addEventListener("contextmenu", function(event) {
+
+            event.preventDefault();
 
             var newDiv = document.getElementById("characterList")
 
@@ -621,11 +623,17 @@
         }
         return "";
     }
+    document.addEventListener("click", function() {
+        var newDiv = document.getElementById("characterList")
+
+        if (newDiv) {newDiv.remove()} // Removing old div
+    })
     
     input.addEventListener('change', () => {
         if (input.files.length > 0) {
             loadData(input.files[0])
         }
-    })
+    }
+    )
 </script>
 </html>
