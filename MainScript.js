@@ -225,7 +225,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("dant", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Dant-Nin.png"
+        characterImage.src = "Characters/Dant-Nin.png"
         characterList.appendChild(characterImage)
 
     }
@@ -233,7 +233,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("thor", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Thor.png"
+        characterImage.src = "Characters/Thor.png"
         characterList.appendChild(characterImage)
 
     }
@@ -241,7 +241,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("lucy", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Lucila.png"
+        characterImage.src = "Characters/Lucila.png"
         characterList.appendChild(characterImage)
 
     }
@@ -249,7 +249,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("sirius", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Sirius.png"
+        characterImage.src = "Characters/Sirius.png"
         characterList.appendChild(characterImage)
 
     }
@@ -257,7 +257,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("araphine", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Araphine.png"
+        characterImage.src = "Characters/Araphine.png"
         characterList.appendChild(characterImage)
 
     }
@@ -265,7 +265,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("debra", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Debra.png"
+        characterImage.src = "Characters/Debra.png"
         characterList.appendChild(characterImage)
 
     }
@@ -273,7 +273,7 @@ function modifyCharacterList(characterName, characterList) {
 
         //characterList.appendChild(createCharacterCircle("kulton", true))
         const characterImage = document.createElement("img")
-        characterImage.src = "Kulton.png"
+        characterImage.src = "Characters/Kulton.png"
         characterList.appendChild(characterImage)
     }   
 

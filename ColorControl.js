@@ -14,6 +14,7 @@ function updateBackgroundColor() {
 
     var colorInput = document.getElementById("selectedColor");
     document.body.style.backgroundColor = colorInput.value;
+    document.getElementById("topDiv").style.backgroundColor = colorInput.value;
 
     const elements = document.querySelectorAll(".changeColor");
     elements.forEach((el) => {

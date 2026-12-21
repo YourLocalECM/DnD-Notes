@@ -9,17 +9,26 @@
 </head>
 <body>
     <div id="main" class="primaryContainer">
-
+        
     </div>
+
     <div class="row center-text" id="buttonElement">
         <button onclick="addRow()" class="button center-text changeColor" style="margin: auto;">+</button>
     </div>
-    <button onclick="saveData()" class="fixed">Save data</button>
-    <button class="fixed" id="loadData" style="left: 100px;">Load data</button>
-    <!--button onclick="printData()" class="fixed" id="printInfo" style="left: 200px">print</button-->
+
+    <!-- Floating text -->
+    <div id="topDiv" class="fixed" style="height: 50px; width: 100%; background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));">
+
+        <button onclick="saveData()" class="fixed" style="left: 10px; top: 14px;">Save data</button>
+        <button id="loadData" class="fixed" style="left: 110px; top: 14px;">Load data</button>
+
+        <input class="changeColor" id="selectedColor" oninput="updateBackgroundColor()" onChange="updateCookie()" type="color" style="position:fixed; top: 10px; right: 10px" value="#ffffff"/>
+    </div>
     <button class="button changeColor" id="Information" style="position: fixed; bottom: 10px; right: 10px; font-family: monospace;">I</button>
-    <input class="changeColor" id="selectedColor" oninput="updateBackgroundColor()" onChange="updateCookie()" type="color" style="position:fixed; top: 10px; right: 10px" value="#ffffff"/>
+
+    <!--button onclick="printData()" class="fixed" id="printInfo" style="left: 200px">print</button-->
     
+    <!-- Invisible -->
     <input id="dataInput" type="file" id="fileInput" accept=".json" style="display: none;" />
     
 </body>

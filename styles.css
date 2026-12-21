@@ -104,7 +104,8 @@
     }
     .fixed {
         position: fixed;
-        top: 10px;
+        top: 0px;
+        left: 0px;
     }
     .changeColor {
         background-color: #ffffff;
@@ -112,6 +113,7 @@
     .primaryContainer {
         width: 90%;
         margin: auto;
+        margin-top: 100px;
     }
     hr {
         border: none;
