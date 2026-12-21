@@ -127,7 +127,7 @@
         background-color: #000000;
     }
 </style>
-<body class="effectColor">
+<body">
     <div id="main" class="primaryContainer">
 
     </div>
@@ -144,12 +144,22 @@
     
 </body>
 <script>
+
+    var backgroundColorCookie = "backgroundColor"
+
     var rowNum = 0
     let rowToModify = null
     let rowInformation = []
     let didSaveData = false
 
-    document.getElementById("selectedColor").value = getCookie("backgroundColor");
+    if (getCookie(backgroundColorCookie) == "") {
+
+        document.getElementById("selectedColor").value = "#ffffff"
+
+    } else {
+
+        document.getElementById("selectedColor").value = getCookie(backgroundColorCookie);
+    }
     updateBackgroundColor();
     
     const loadDataButton = document.getElementById('loadData');
