@@ -42,3 +42,8 @@ function getCookie(cname) {
     }
     return "";
 }
+
+function setColorOfElement(Element) {
+    var colorInput = document.getElementById("selectedColor");
+    Element.style.backgroundColor = colorInput.value;
+}

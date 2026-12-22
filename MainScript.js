@@ -1,16 +1,20 @@
-var rowNum = 0
-let rowToModify = null
-let rowInformation = []
-let didSaveData = false
+var rowNum = 0;
+let rowToModify = null;
+let rowInformation = [];
+let sharedItems = [];
+let isEditing = false;
+let didSaveData = false;
 
 var testing = false;
+
+const saveFileVersion = 1;
 
 const loadDataButton = document.getElementById('loadData');
 const input = document.getElementById('dataInput');
 
 window.addEventListener('beforeunload', function (event) { // Makes it so the website asks you if you are sure if you want to leave
     
-    if (didSaveData == true) {
+    if (isEditing == false || didSaveData == true) {
         return;
     }
     
@@ -19,6 +23,10 @@ window.addEventListener('beforeunload', function (event) { // Makes it so the we
 });
 
 function addRow(empty) {
+    
+    if (empty == null) {
+        didSaveData = false;
+    }
 
     rowNum += 1
 
@@ -52,6 +60,12 @@ function newTextBox(parent) {
     const deleteButton = document.createElement("button")
     deleteButton.classList.add("button")
     deleteButton.classList.add("deleteButton")
+    deleteButton.classList.add("changeVisibility")
+    if (isEditing) {
+        deleteButton.style.display = "";
+    } else {
+        deleteButton.style.display = "none";
+    }
     deleteButton.contentEditable = false
     deleteButton.addEventListener("click", function() { // On click self, if it is last then remove whole row
         
@@ -88,8 +102,8 @@ function newTextBox(parent) {
     const characterList = document.createElement("div")
     characterList.classList.add("characterList")
     characterList.classList.add("changeColor")
+    characterList.classList.add("offsetColor")
     characterList.style.backgroundColor = colorInput.value;
-    characterList.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15))";
     // Mouse hovering
     /*characterList.addEventListener("mouseenter", function(){
 
@@ -129,25 +143,25 @@ function newTextBox(parent) {
         //Charcter circles
         const dant = createCharacterCircle("dant") // Dant
         //dant.style.backgroundColor = "DarkGreen"
-        dant.addEventListener("click", function() {modifyCharacterList("dant", centeredDiv)})
+        dant.addEventListener("click", function() {modifyCharacterListLEGACY("dant", centeredDiv)})
         newDiv.appendChild(dant)
         const thor = createCharacterCircle("thor") // Thor
-        thor.addEventListener("click", function() {modifyCharacterList("thor", centeredDiv)})
+        thor.addEventListener("click", function() {modifyCharacterListLEGACY("thor", centeredDiv)})
         newDiv.appendChild(thor)
         const lucy = createCharacterCircle("lucy") // Lucy
-        lucy.addEventListener("click", function() {modifyCharacterList("lucy", centeredDiv)})
+        lucy.addEventListener("click", function() {modifyCharacterListLEGACY("lucy", centeredDiv)})
         newDiv.appendChild(lucy)
         const sirius = createCharacterCircle("sirius") // Sirius
-        sirius.addEventListener("click", function() {modifyCharacterList("sirius", centeredDiv)})
+        sirius.addEventListener("click", function() {modifyCharacterListLEGACY("sirius", centeredDiv)})
         newDiv.appendChild(sirius)
         const araphine = createCharacterCircle("araphine") // Araphine
-        araphine.addEventListener("click", function() {modifyCharacterList("araphine", centeredDiv)})
+        araphine.addEventListener("click", function() {modifyCharacterListLEGACY("araphine", centeredDiv)})
         newDiv.appendChild(araphine)
         const debra = createCharacterCircle("debra") // Debra
-        debra.addEventListener("click", function() {modifyCharacterList("debra", centeredDiv)})
+        debra.addEventListener("click", function() {modifyCharacterListLEGACY("debra", centeredDiv)})
         newDiv.appendChild(debra)
         const kulton = createCharacterCircle("kulton") // Kulton
-        kulton.addEventListener("click", function() {modifyCharacterList("kulton", centeredDiv)})
+        kulton.addEventListener("click", function() {modifyCharacterListLEGACY("kulton", centeredDiv)})
         newDiv.appendChild(kulton)
             
         document.body.appendChild(newDiv)
@@ -171,6 +185,12 @@ function newTextBox(parent) {
         button.classList.add("button")
         button.classList.add("addTextButton")
         button.classList.add("changeColor");
+        button.classList.add("changeVisibility")
+        if (isEditing) {
+            button.style.display = "";
+        } else {
+            button.style.display = "none";
+        }
         button.contentEditable = false
         button.style.backgroundColor = colorInput.value;
         button.addEventListener("click", function() {
@@ -210,7 +230,7 @@ function reorganizeRows() {
         
     rowNum -= moveNumberBackAmount
 }
-function modifyCharacterList(characterName, characterList) {
+function modifyCharacterListLEGACY(characterName, characterList) {
 
     // Update dictionary
     if (rowToModify[characterName] == true) {
@@ -223,7 +243,6 @@ function modifyCharacterList(characterName, characterList) {
     characterList.replaceChildren()
     if (rowToModify.dant == true) {
 
-        //characterList.appendChild(createCharacterCircle("dant", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Dant-Nin.png"
         characterList.appendChild(characterImage)
@@ -231,7 +250,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.thor == true) {
 
-        //characterList.appendChild(createCharacterCircle("thor", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Thor.png"
         characterList.appendChild(characterImage)
@@ -239,7 +257,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.lucy == true) {
 
-        //characterList.appendChild(createCharacterCircle("lucy", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Lucila.png"
         characterList.appendChild(characterImage)
@@ -247,7 +264,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.sirius == true) {
 
-        //characterList.appendChild(createCharacterCircle("sirius", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Sirius.png"
         characterList.appendChild(characterImage)
@@ -255,7 +271,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.araphine == true) {
 
-        //characterList.appendChild(createCharacterCircle("araphine", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Araphine.png"
         characterList.appendChild(characterImage)
@@ -263,7 +278,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.debra == true) {
 
-        //characterList.appendChild(createCharacterCircle("debra", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Debra.png"
         characterList.appendChild(characterImage)
@@ -271,7 +285,6 @@ function modifyCharacterList(characterName, characterList) {
     }
     if (rowToModify.kulton == true) {
 
-        //characterList.appendChild(createCharacterCircle("kulton", true))
         const characterImage = document.createElement("img")
         characterImage.src = "Characters/Kulton.png"
         characterList.appendChild(characterImage)
@@ -341,12 +354,21 @@ function getIndexFromArray(currentRowNumber, containerToFind) {
     return index
 }
 function saveData() {
-        
-    const jsonString = JSON.stringify(rowInformation)
+    
+    const jsonString = JSON.stringify(
+        {
+            story: rowInformation,
+            version: String(saveFileVersion),
+        }
+    )
+
+    //console.log(rowInformation);
+    //console.log(jsonString);
 
     let fileName = prompt("Enter file name:");
-    if (fileName == null || fileName == "")
-    {
+    if (fileName == null) {
+        return;
+    } else if (fileName == "") {
         fileName = "data";
     }
 
@@ -418,7 +440,7 @@ function loadData(GivenFile) {
 
                     if (data[rowInfoIndex][CollumInfoIndex][characterName] == true) {
 
-                        modifyCharacterList(characterName, centeredDiv)
+                        modifyCharacterListLEGACY(characterName, centeredDiv)
                     }
                 }
 
@@ -451,3 +473,93 @@ input.addEventListener('change', () => {
     }
 }
 )
+
+// Item information
+
+const animationDuration = 0.75;
+
+const itemInformationBtn = document.getElementById("itemInformation");
+itemInformationBtn.style.animationDuration = animationDuration + "s";
+const itemInformationDiv = document.getElementById("itemInformationDiv");
+itemInformationDiv.style.animationDuration = animationDuration + "s";
+
+let itemInformationVisible = false;
+let debounce = false
+
+itemInformationBtn.addEventListener('click', () => {
+
+    if (debounce == true) { return; };
+
+    debounce = true
+    if (itemInformationVisible == false) {
+        itemInformationDiv.style.animationDirection = "normal";
+        itemInformationDiv.style.animationName = "moveItemInformationDiv";
+        itemInformationDiv.style.right = "10px";
+
+        itemInformationBtn.style.animationDirection = "normal";
+        itemInformationBtn.style.animationName = "moveItemInformationBtn";
+        itemInformationBtn.style.right = "520px";
+    } else {
+        itemInformationDiv.style.animationDirection = "reverse";
+        itemInformationDiv.style.animationName = "moveItemInformationDiv";
+        itemInformationDiv.style.right = "-510px";
+
+        itemInformationBtn.style.animationDirection = "reverse";
+        itemInformationBtn.style.animationName = "moveItemInformationBtn";
+        itemInformationBtn.style.right = "10px";
+    };
+    
+    setTimeout(() => {
+        
+        itemInformationDiv.style.animationName = "";
+        itemInformationBtn.style.animationName = "";
+        itemInformationVisible = !itemInformationVisible;
+
+        debounce = false;
+
+    }, ((animationDuration + 0.1) * 1000));
+});
+
+function addNewItem() {
+    // Container //
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("changeColor");
+    newDiv.classList.add("itemInformation")
+    setColorOfElement(newDiv);
+    itemInformationDiv.appendChild(newDiv);
+    // Character head //
+    modifyCharacterListLEGACY("kulton", newDiv);
+}
+
+// Edit mode
+
+const editToggleButton = document.getElementById("editModebtn")
+
+const elements = document.querySelectorAll(".changeVisibility");
+elements.forEach((el) => {
+    el.style.display = "none";
+});
+
+function toggleEditMode() {
+    isEditing = !isEditing;
+
+    if (isEditing) {
+        editToggleButton.style.backgroundColor = "green"
+        changeVisibilityOfAll(true)
+    } else {
+        editToggleButton.style.backgroundColor = "white"
+        changeVisibilityOfAll(false)
+    }
+}
+
+function changeVisibilityOfAll(visible) {
+
+    const elements = document.querySelectorAll(".changeVisibility");
+    elements.forEach((el) => {
+        if (visible) {
+            el.style.display = "";
+        } else {
+            el.style.display = "none";
+        }
+    });
+}

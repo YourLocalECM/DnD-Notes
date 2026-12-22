@@ -13,18 +13,25 @@
     </div>
 
     <div class="row center-text" id="buttonElement">
-        <button onclick="addRow()" class="button center-text changeColor" style="margin: auto;">+</button>
+        <button onclick="addRow()" class="button center-text changeColor changeVisibility" style="margin: auto;">+</button>
     </div>
 
     <!-- Floating text -->
-    <div id="topDiv" class="fixed" style="height: 50px; width: 100%; background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));">
+    <div id="topDiv" class="fixed offsetColor" style="height: 50px; width: 100%;">
 
         <button onclick="saveData()" class="fixed" style="left: 10px; top: 14px;">Save data</button>
         <button id="loadData" class="fixed" style="left: 110px; top: 14px;">Load data</button>
+        <button id="editModebtn" onclick="toggleEditMode()" class="fixed" style="left: 210px; top: 14px;">edit mode</button>
 
-        <input class="changeColor" id="selectedColor" oninput="updateBackgroundColor()" onChange="updateCookie()" type="color" style="position:fixed; top: 10px; right: 10px" value="#ffffff"/>
+        <input id="selectedColor" oninput="updateBackgroundColor()" onChange="updateCookie()" type="color" style="position:fixed; top: 10px; right: 10px" value="#ffffff"/>
     </div>
-    <button class="button changeColor" id="Information" style="position: fixed; bottom: 10px; right: 10px; font-family: monospace;">I</button>
+    <button class="button itemInformation changeColor" id="itemInformation">I</button>
+    <div id="itemInformationDiv" class="sharedItemInformation offsetColor changeColor">
+        <!--p contenteditable="true" spellcheck="false" style="width: 95%; height: 95%; margin: 2.5%;"--><!--/p-->
+        <div style="width: 100%; height: 0; overflow: visible;">
+            <button onclick="addNewItem()" class="button changeColor changeVisibility" style="position: relative; bottom: 50px; right: calc(-100% + 40px);">+</button>
+        </div>
+    </div>
 
     <!--button onclick="printData()" class="fixed" id="printInfo" style="left: 200px">print</button-->
     
