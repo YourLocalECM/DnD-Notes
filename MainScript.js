@@ -141,7 +141,7 @@ function newTextBox(parent) {
     container.addEventListener("contextmenu", function(event) {
 
         event.preventDefault();
-
+        console.log("ADASD")
         var newDiv = document.getElementById("characterList")
 
         if (newDiv) {newDiv.remove()} // Removing old div
@@ -151,7 +151,7 @@ function newTextBox(parent) {
         newDiv.classList.add("editCharacterList")
         
         //Charcter circles
-        const dant = createCharacterCircleLEGACYLEGACY("dant") // Dant
+        const dant = createCharacterCircleLEGACY("dant") // Dant
         //dant.style.backgroundColor = "DarkGreen"
         dant.addEventListener("click", function() {modifyCharacterListLEGACY("dant", centeredDiv)})
         newDiv.appendChild(dant)
@@ -592,11 +592,8 @@ function addNewItem(event) {
     document.body.appendChild(newDiv)
 
     // Positioning
-    //var rect = container.getBoundingClientRect();
     newDiv.style.top = String(event.clientY) + "px";
     newDiv.style.left = String(event.clientX - 40) + "px";
-    //newDiv.style.left = (rect.left + -50) + 'px';
-    //newDiv.style.top = rect.top + 'px';
 }
 function createNewItemBox(index, itemName) {
     if (itemName == null  || itemName == "") {
