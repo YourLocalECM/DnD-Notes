@@ -5,6 +5,16 @@ let sharedItems = [];
 let isEditing = false;
 let didSaveData = false;
 
+let characterInformation = [
+    {name: "dant", color: "rgb(0, 100, 0)"},
+    {name: "thor", color: "rgb(189, 183, 107)"},
+    {name: "lucy", color: "rgb(255, 215, 0)"},
+    {name: "sirius", color: "rgb(70, 130, 180)"}, 
+    {name: "araphine", color: "rgb(255, 192, 203)"},
+    {name: "debra", color: "rgb(255, 69, 0)"},
+    {name: "kulton", color: "rgb(160, 82, 45)"}
+];
+
 var testing = false;
 
 const saveFileVersion = 1;
@@ -141,26 +151,26 @@ function newTextBox(parent) {
         newDiv.classList.add("editCharacterList")
         
         //Charcter circles
-        const dant = createCharacterCircle("dant") // Dant
+        const dant = createCharacterCircleLEGACYLEGACY("dant") // Dant
         //dant.style.backgroundColor = "DarkGreen"
         dant.addEventListener("click", function() {modifyCharacterListLEGACY("dant", centeredDiv)})
         newDiv.appendChild(dant)
-        const thor = createCharacterCircle("thor") // Thor
+        const thor = createCharacterCircleLEGACY("thor") // Thor
         thor.addEventListener("click", function() {modifyCharacterListLEGACY("thor", centeredDiv)})
         newDiv.appendChild(thor)
-        const lucy = createCharacterCircle("lucy") // Lucy
+        const lucy = createCharacterCircleLEGACY("lucy") // Lucy
         lucy.addEventListener("click", function() {modifyCharacterListLEGACY("lucy", centeredDiv)})
         newDiv.appendChild(lucy)
-        const sirius = createCharacterCircle("sirius") // Sirius
+        const sirius = createCharacterCircleLEGACY("sirius") // Sirius
         sirius.addEventListener("click", function() {modifyCharacterListLEGACY("sirius", centeredDiv)})
         newDiv.appendChild(sirius)
-        const araphine = createCharacterCircle("araphine") // Araphine
+        const araphine = createCharacterCircleLEGACY("araphine") // Araphine
         araphine.addEventListener("click", function() {modifyCharacterListLEGACY("araphine", centeredDiv)})
         newDiv.appendChild(araphine)
-        const debra = createCharacterCircle("debra") // Debra
+        const debra = createCharacterCircleLEGACY("debra") // Debra
         debra.addEventListener("click", function() {modifyCharacterListLEGACY("debra", centeredDiv)})
         newDiv.appendChild(debra)
-        const kulton = createCharacterCircle("kulton") // Kulton
+        const kulton = createCharacterCircleLEGACY("kulton") // Kulton
         kulton.addEventListener("click", function() {modifyCharacterListLEGACY("kulton", centeredDiv)})
         newDiv.appendChild(kulton)
             
@@ -244,54 +254,66 @@ function modifyCharacterListLEGACY(characterName, characterList) {
     if (rowToModify.dant == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Dant-Nin.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/dant.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.thor == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Thor.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/thor.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.lucy == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Lucila.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/lucy.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.sirius == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Sirius.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/sirius.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.araphine == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Araphine.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/araphine.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.debra == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Debra.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/debra.png"
         characterList.appendChild(characterImage)
 
     }
     if (rowToModify.kulton == true) {
 
         const characterImage = document.createElement("img")
-        characterImage.src = "Characters/Kulton.png"
+        characterImage.classList.add("characterHeadMain");
+        characterImage.src = "Characters/kulton.png"
         characterList.appendChild(characterImage)
     }   
 
 }
-function createCharacterCircle(characterName, filledCircle) {
+function getCharacterHead(characterIndex) {
+    const characterImage = document.createElement("img")
+    characterImage.src = "Characters/"+characterInformation[characterIndex].name+".png"
+    return characterImage
+}
+function createCharacterCircleLEGACY(characterName, filledCircle) {
 
     var divToReturn = null
     var color = null
@@ -341,6 +363,19 @@ function createCharacterCircle(characterName, filledCircle) {
 
     return divToReturn
 }
+function createCharacterCircle(characterIndex, filledCircle) {
+
+    var divToReturn = document.createElement("div")
+    var color = characterInformation[characterIndex].color
+    divToReturn.classList.add("characterCircle")
+    divToReturn.style.outlineColor = color
+    if (filledCircle == true) {
+
+        divToReturn.style.backgroundColor = color
+    }
+
+    return divToReturn
+}
 function getIndexFromArray(currentRowNumber, containerToFind) {
 
     let index = null
@@ -354,17 +389,15 @@ function getIndexFromArray(currentRowNumber, containerToFind) {
     return index
 }
 function saveData() {
-    
+    // Remove all divs from shared items
     const jsonString = JSON.stringify(
         {
             story: rowInformation,
+            sharedItems: sharedItems,
             version: String(saveFileVersion),
         }
     )
-
-    //console.log(rowInformation);
-    //console.log(jsonString);
-
+    
     let fileName = prompt("Enter file name:");
     if (fileName == null) {
         return;
@@ -455,7 +488,7 @@ function loadData(GivenFile) {
     }
 }
 function printData() {
-    console.log(didSaveData);
+    console.log(sharedItems)
 }
 
 loadDataButton.addEventListener('click', () => {
@@ -520,15 +553,98 @@ itemInformationBtn.addEventListener('click', () => {
     }, ((animationDuration + 0.1) * 1000));
 });
 
-function addNewItem() {
+function addNewItem(event) {
+    var newDiv = document.getElementById("characterList1")
+
+    if (newDiv) {newDiv.remove()} // Removing old div
+
+    newDiv = document.createElement("div")
+    newDiv.id = "characterList1"
+    newDiv.classList.add("editCharacterList")
+    
+    //Charcter circles
+    const char1 = createCharacterCircle(0)
+    char1.addEventListener("click", function() {createNewItemBox(0); newDiv.remove()})
+    newDiv.appendChild(char1)
+    const char2 = createCharacterCircle(1)
+    char2.addEventListener("click", function() {createNewItemBox(1); newDiv.remove()})
+    newDiv.appendChild(char2)
+    const char3 = createCharacterCircle(2)
+    char3.addEventListener("click", function() {createNewItemBox(2); newDiv.remove()})
+    newDiv.appendChild(char3)
+    const char4 = createCharacterCircle(3)
+    char4.addEventListener("click", function() {createNewItemBox(3); newDiv.remove()})
+    newDiv.appendChild(char4)
+    const char5 = createCharacterCircle(4)
+    char5.addEventListener("click", function() {createNewItemBox(4); newDiv.remove()})
+    newDiv.appendChild(char5)
+    const char6 = createCharacterCircle(5)
+    char6.addEventListener("click", function() {createNewItemBox(5); newDiv.remove()})
+    newDiv.appendChild(char6)
+    const char7 = createCharacterCircle(6)
+    char7.addEventListener("click", function() {createNewItemBox(6); newDiv.remove()})
+    newDiv.appendChild(char7)
+
+    document.body.appendChild(newDiv)
+
+    // Positioning
+    //var rect = container.getBoundingClientRect();
+    newDiv.style.top = String(event.clientY) + "px";
+    newDiv.style.left = String(event.clientX - 40) + "px";
+    //newDiv.style.left = (rect.left + -50) + 'px';
+    //newDiv.style.top = rect.top + 'px';
+}
+function createNewItemBox(index, itemName) {
     // Container //
-    const newDiv = document.createElement("div");
-    newDiv.classList.add("changeColor");
+    const newDiv = document.createElement("div")
+    newDiv.classList.add("changeColor")
     newDiv.classList.add("itemInformation")
-    setColorOfElement(newDiv);
-    itemInformationDiv.appendChild(newDiv);
+    setColorOfElement(newDiv)
+    itemInformationDiv.appendChild(newDiv)
     // Character head //
-    modifyCharacterListLEGACY("kulton", newDiv);
+    const characterHead = getCharacterHead(index)
+    characterHead.classList.add("chracterHeadItemInformation")
+    newDiv.appendChild(characterHead)
+    // Text //
+    const text = document.createElement("p");
+    text.style.width = "100%"
+    text.style.textAlign = "left"
+    text.classList.add("center-text")
+    text.contentEditable = true
+    text.spellcheck = false
+    text.addEventListener("input", function() {
+        sharedItems[findDivInSharedItemsList(newDiv)].text = text.innerHTML
+    })
+    text.innerHTML = "Item name"
+    newDiv.appendChild(text)
+    // Delete button //
+    const deleteButton = document.createElement("button")
+    deleteButton.classList.add("button")
+    deleteButton.classList.add("deleteButton-ItemInformation")
+    deleteButton.classList.add("changeVisibility")
+    if (isEditing) {
+        deleteButton.style.display = ""
+    } else {
+        deleteButton.style.display = "none"
+    }
+    deleteButton.contentEditable = false
+    deleteButton.innerHTML = "X"
+    deleteButton.addEventListener("click", function() {
+        newDiv.remove()
+        const indexOfItem = findDivInSharedItemsList(newDiv)
+        sharedItems.splice(indexOfItem, 1)
+    })
+    sharedItems.push({charIndex: index, text: "Item name", div: newDiv}); // Add to shared item list
+    newDiv.appendChild(deleteButton)
+}
+function findDivInSharedItemsList(div) {
+    let indexToReturn = null
+    sharedItems.forEach((itemInfo, index) => {
+        if (itemInfo.div == div) {
+            indexToReturn = index
+        }
+    })
+    return indexToReturn
 }
 
 // Edit mode
