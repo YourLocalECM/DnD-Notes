@@ -15,7 +15,7 @@ let characterInformation = [
     {name: "kulton", color: "rgb(160, 82, 45)"}
 ];
 
-var testing = false;
+var testing = true;
 
 const saveFileVersion = 1;
 
@@ -445,20 +445,20 @@ function loadData(GivenFile) {
         if (testing) {
             console.log("Data: ")
             console.log(data)
+            console.log(data.story)
         }
-
-        for (const rowInfoIndex in data) {
-                
+        // story //
+        for (const rowInfoIndex in data.story) {
             const row = addRow(true)
 
-            for (const CollumInfoIndex in data[rowInfoIndex]) {
+            for (const CollumInfoIndex in data.story[rowInfoIndex]) {
                     
                 // Creating new text box
                 const textBox = newTextBox(row)
                 row.appendChild(textBox)
 
                // Add text
-               textBox.querySelector("p").innerHTML = data[rowInfoIndex][CollumInfoIndex].Text
+               textBox.querySelector("p").innerHTML = data.story[rowInfoIndex][CollumInfoIndex].Text
                     
 
                 // Move "add" button to new textbox
@@ -469,18 +469,22 @@ function loadData(GivenFile) {
                 
                 rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
 
-                for (const characterName of Object.keys(data[rowInfoIndex][CollumInfoIndex])) {
+                for (const characterName of Object.keys(data.story[rowInfoIndex][CollumInfoIndex])) {
 
-                    if (data[rowInfoIndex][CollumInfoIndex][characterName] == true) {
+                    if (data.story[rowInfoIndex][CollumInfoIndex][characterName] == true) {
 
                         modifyCharacterListLEGACY(characterName, centeredDiv)
                     }
                 }
 
                 // Adding the text to the dictionary
-                rowInformation[rowInfoIndex][CollumInfoIndex].Text = data[rowInfoIndex][CollumInfoIndex].Text
+                rowInformation[rowInfoIndex][CollumInfoIndex].Text = data.story[rowInfoIndex][CollumInfoIndex].Text
 
             }
+        }
+        // Item information
+        for (const itemInformationIndex in data.sharedItems) {
+            createNewItemBox(data.sharedItems[itemInformationIndex].charIndex, data.sharedItems[itemInformationIndex].text)
         }
     }
     reader.onerror = function() {
@@ -595,6 +599,9 @@ function addNewItem(event) {
     //newDiv.style.top = rect.top + 'px';
 }
 function createNewItemBox(index, itemName) {
+    if (itemName == null  || itemName == "") {
+        itemName = "Item name"
+    }
     // Container //
     const newDiv = document.createElement("div")
     newDiv.classList.add("changeColor")
@@ -615,7 +622,7 @@ function createNewItemBox(index, itemName) {
     text.addEventListener("input", function() {
         sharedItems[findDivInSharedItemsList(newDiv)].text = text.innerHTML
     })
-    text.innerHTML = "Item name"
+    text.innerHTML = itemName
     newDiv.appendChild(text)
     // Delete button //
     const deleteButton = document.createElement("button")
@@ -634,7 +641,7 @@ function createNewItemBox(index, itemName) {
         const indexOfItem = findDivInSharedItemsList(newDiv)
         sharedItems.splice(indexOfItem, 1)
     })
-    sharedItems.push({charIndex: index, text: "Item name", div: newDiv}); // Add to shared item list
+    sharedItems.push({charIndex: index, text: itemName, div: newDiv}); // Add to shared item list
     newDiv.appendChild(deleteButton)
 }
 function findDivInSharedItemsList(div) {
