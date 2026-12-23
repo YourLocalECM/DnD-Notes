@@ -141,7 +141,7 @@ function newTextBox(parent) {
     container.addEventListener("contextmenu", function(event) {
 
         event.preventDefault();
-        console.log("ADASD")
+        
         var newDiv = document.getElementById("characterList")
 
         if (newDiv) {newDiv.remove()} // Removing old div
@@ -152,7 +152,6 @@ function newTextBox(parent) {
         
         //Charcter circles
         const dant = createCharacterCircleLEGACY("dant") // Dant
-        //dant.style.backgroundColor = "DarkGreen"
         dant.addEventListener("click", function() {modifyCharacterListLEGACY("dant", centeredDiv)})
         newDiv.appendChild(dant)
         const thor = createCharacterCircleLEGACY("thor") // Thor
@@ -447,44 +446,82 @@ function loadData(GivenFile) {
             console.log(data)
             console.log(data.story)
         }
-        // story //
-        for (const rowInfoIndex in data.story) {
-            const row = addRow(true)
+        if (data.version == null) { // Version 0
+            // story //
+            for (const rowInfoIndex in data) {
+                const row = addRow(true)
 
-            for (const CollumInfoIndex in data.story[rowInfoIndex]) {
-                    
-                // Creating new text box
-                const textBox = newTextBox(row)
-                row.appendChild(textBox)
+                for (const CollumInfoIndex in data[rowInfoIndex]) {
 
-               // Add text
-               textBox.querySelector("p").innerHTML = data.story[rowInfoIndex][CollumInfoIndex].Text
-                    
+                    // Creating new text box
+                    const textBox = newTextBox(row)
+                    row.appendChild(textBox)
 
-                // Move "add" button to new textbox
-                textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
-                    
-                // Adding the character heads
-                const centeredDiv = textBox.querySelector("div").querySelector("div");
-                
-                rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
+                   // Add text
+                   textBox.querySelector("p").innerHTML = data[rowInfoIndex][CollumInfoIndex].Text
 
-                for (const characterName of Object.keys(data.story[rowInfoIndex][CollumInfoIndex])) {
 
-                    if (data.story[rowInfoIndex][CollumInfoIndex][characterName] == true) {
+                    // Move "add" button to new textbox
+                    textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
 
-                        modifyCharacterListLEGACY(characterName, centeredDiv)
+                    // Adding the character heads
+                    const centeredDiv = textBox.querySelector("div").querySelector("div");
+
+                    rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
+
+                    for (const characterName of Object.keys(data[rowInfoIndex][CollumInfoIndex])) {
+
+                        if (data[rowInfoIndex][CollumInfoIndex][characterName] == true) {
+
+                            modifyCharacterListLEGACY(characterName, centeredDiv)
+                        }
                     }
+
+                    // Adding the text to the dictionary
+                    rowInformation[rowInfoIndex][CollumInfoIndex].Text = data[rowInfoIndex][CollumInfoIndex].Text
+
                 }
-
-                // Adding the text to the dictionary
-                rowInformation[rowInfoIndex][CollumInfoIndex].Text = data.story[rowInfoIndex][CollumInfoIndex].Text
-
             }
-        }
-        // Item information
-        for (const itemInformationIndex in data.sharedItems) {
-            createNewItemBox(data.sharedItems[itemInformationIndex].charIndex, data.sharedItems[itemInformationIndex].text)
+        } else {
+            // story //
+            for (const rowInfoIndex in data.story) {
+                const row = addRow(true)
+
+                for (const CollumInfoIndex in data.story[rowInfoIndex]) {
+
+                    // Creating new text box
+                    const textBox = newTextBox(row)
+                    row.appendChild(textBox)
+
+                   // Add text
+                   textBox.querySelector("p").innerHTML = data.story[rowInfoIndex][CollumInfoIndex].Text
+
+
+                    // Move "add" button to new textbox
+                    textBox.appendChild(document.getElementById("addMoreTextBoxes" + (Number(rowInfoIndex) + 1)))
+
+                    // Adding the character heads
+                    const centeredDiv = textBox.querySelector("div").querySelector("div");
+
+                    rowToModify = rowInformation[rowInformation.length - 1][rowInformation[rowInformation.length - 1].length - 1]
+
+                    for (const characterName of Object.keys(data.story[rowInfoIndex][CollumInfoIndex])) {
+
+                        if (data.story[rowInfoIndex][CollumInfoIndex][characterName] == true) {
+
+                            modifyCharacterListLEGACY(characterName, centeredDiv)
+                        }
+                    }
+
+                    // Adding the text to the dictionary
+                    rowInformation[rowInfoIndex][CollumInfoIndex].Text = data.story[rowInfoIndex][CollumInfoIndex].Text
+
+                }
+            }
+            // Item information
+            for (const itemInformationIndex in data.sharedItems) {
+                createNewItemBox(data.sharedItems[itemInformationIndex].charIndex, data.sharedItems[itemInformationIndex].text)
+            }
         }
     }
     reader.onerror = function() {
