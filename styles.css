@@ -140,6 +140,12 @@ hr {
 .offsetColor {
     background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
 }
+.offsetColor2 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35))
+}
+.offsetColor3 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5))
+}
 button.itemInformation {
     position: fixed;
     bottom: 10px;
@@ -154,6 +160,8 @@ div.sharedItemInformation {
     height: 400px;
     width: 500px;
     animation-fill-mode: forwards;
+}
+.outline {
     outline: black solid 3px;
 }
 @keyframes moveItemInformationDiv {
@@ -168,8 +176,27 @@ div.itemInformation {
     width: 98%;
     height: 40px;
     margin: 5px 1% 5px 1%;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
     display: flex;
     gap: 10px;
     align-items: center;
+}
+.topBarButton {
+    position: relative;
+    margin: 14px 0px 0px 12px;
+}
+
+
+
+div.characterSelection {
+    width: 100px;
+    min-height: 15px;
+    margin-top: 10px;
+    margin-left: 275px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+div.characterInformation {
+    width: 92%;
+    height: 40px;
+    margin: 6px auto 6px auto;
 }

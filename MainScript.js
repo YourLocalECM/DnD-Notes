@@ -9,7 +9,7 @@ let characterInformation = [
     {name: "dant", color: "rgb(0, 100, 0)"},
     {name: "thor", color: "rgb(189, 183, 107)"},
     {name: "lucy", color: "rgb(255, 215, 0)"},
-    {name: "sirius", color: "rgb(70, 130, 180)"}, 
+    {name: "sirius", color: "rgb(70, 130, 180)"},
     {name: "araphine", color: "rgb(255, 192, 203)"},
     {name: "debra", color: "rgb(255, 69, 0)"},
     {name: "kulton", color: "rgb(160, 82, 45)"}
@@ -482,7 +482,7 @@ function loadData(GivenFile) {
 
                 }
             }
-        } else {
+        } else if (data.version >= 1) { // Version 1 and above
             // story //
             for (const rowInfoIndex in data.story) {
                 const row = addRow(true)
@@ -521,6 +521,10 @@ function loadData(GivenFile) {
             // Item information
             for (const itemInformationIndex in data.sharedItems) {
                 createNewItemBox(data.sharedItems[itemInformationIndex].charIndex, data.sharedItems[itemInformationIndex].text)
+            }
+            // Character information
+            if (data.characterInformation != null) {
+                // TODO
             }
         }
     }
@@ -638,6 +642,7 @@ function createNewItemBox(index, itemName) {
     }
     // Container //
     const newDiv = document.createElement("div")
+    newDiv.classList.add("offsetColor2")
     newDiv.classList.add("changeColor")
     newDiv.classList.add("itemInformation")
     setColorOfElement(newDiv)
@@ -688,8 +693,39 @@ function findDivInSharedItemsList(div) {
     return indexToReturn
 }
 
-// Edit mode
+// Character selection
+const charSelectionDiv = document.getElementById("CharacterSelection")
 
+function toggleCharSelectionVisibility() {
+    if (charSelectionDiv.style.display == "none") {
+        charSelectionDiv.style.display = ""
+    } else {
+        charSelectionDiv.style.display = "none"
+    }
+}
+
+function addNewCharacter() {
+    // Container //
+    const newDiv = document.createElement("div")
+    newDiv.classList.add("offsetColor3")
+    newDiv.classList.add("changeColor")
+    newDiv.classList.add("characterInformation")
+    setColorOfElement(newDiv)
+    // Character head //
+    //const characterHead = getCharacterHead(index)
+    //characterHead.classList.add("chracterHeadItemInformation")
+    //newDiv.appendChild(characterHead)
+    // changing button to new div
+    let button = charSelectionDiv.getElementsByTagName("button")[0]
+    if (button == null) {
+        button = charSelectionDiv.lastElementChild.getElementsByTagName("button")[0]
+    }
+    newDiv.appendChild(button)
+    // Finalizing
+    charSelectionDiv.appendChild(newDiv)
+}
+
+// Edit mode
 const editToggleButton = document.getElementById("editModebtn")
 
 const elements = document.querySelectorAll(".changeVisibility");
