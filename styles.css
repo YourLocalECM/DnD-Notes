@@ -188,15 +188,14 @@ div.itemInformation {
 
 
 div.characterSelection {
-    width: 100px;
-    min-height: 15px;
-    margin-top: 10px;
-    margin-left: 275px;
-    padding-top: 1px;
-    padding-bottom: 1px;
+    position: relative;
+    min-width: 80px;
+    min-height: 80px;
+    top: 10px;
+    left: 275px;
+    padding: 4px;
 }
-div.characterInformation {
-    width: 92%;
+button.characterHead {
+    width: 40px;
     height: 40px;
-    margin: 6px auto 6px auto;
 }
